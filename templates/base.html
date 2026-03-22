@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>わたしのトレ。</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    :root {
+      --color-main: #F4C2C2;
+    }
+  </style>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="manifest" href="/static/manifest.json">
+  <meta name="theme-color" content="#F4C2C2">
+</head>
+
+<body class="bg-sub text-text min-h-screen flex justify-center">
+  <main class="w-full max-w-md px-6 py-10">
+    {% block content %}{% endblock %}
+  </main>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/static/service-worker.js");
+    }
+  </script>
+</body>
+</html>

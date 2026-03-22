@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="text-xl mb-6">記録のしかた</h2>
+
+<form method="post" class="space-y-4">
+
+  <label class="block bg-white p-4 rounded-xl border">
+    <input type="radio" name="mode" value="simple"
+      {% if mode=="simple" %}checked{% endif %}>
+    <span class="ml-2">🌱 ゆるく記録する</span>
+  </label>
+
+  <label class="block bg-white p-4 rounded-xl border">
+    <input type="radio" name="mode" value="detailed"
+      {% if mode=="detailed" %}checked{% endif %}>
+    <span class="ml-2">📊 詳細に記録する</span>
+  </label>
+
+  <button
+    class="w-full bg-main text-white py-4 rounded-xl mt-6">
+    保存
+  </button>
+
+</form>
+
+{% endblock %}

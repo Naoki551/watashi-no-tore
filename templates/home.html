@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1 class="text-2xl font-semibold mb-6">
+  わたしのトレ。
+</h1>
+
+<div class="bg-white rounded-2xl p-6 shadow-sm mb-8">
+  <p class="text-lg leading-relaxed">
+    {{ message }}
+  </p>
+  {% if streak > 0 %}
+  <p class="text-sm text-gray-500 mt-2">
+    {{ streak }}日つづいています
+  </p>
+{% endif %}
+</div>
+
+<div class="space-y-4">
+  <a href="/log/exercise"
+   class="block text-center py-4 rounded-xl text-lg text-white"
+   style="background-color: var(--color-main);">
+    今日の運動を残す
+  </a>
+
+  <a href="/history"
+     class="block text-center bg-white py-3 rounded-xl border">
+    これまでの記録を見る
+  </a>
+
+  <a href="/settings"
+     class="block text-center text-sm text-gray-500">
+    設定
+  </a>
+</div>
+
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="text-xl mb-2">{{ exercise }}</h2>
+<p class="mb-6 text-gray-600">
+  どれくらい体を動かしましたか？
+</p>
+
+<form method="post" class="space-y-4">
+  <button name="intensity" value="1"
+    class="w-full bg-white border py-4 rounded-xl">
+    🌱 ゆるい
+  </button>
+
+  <button name="intensity" value="2"
+    class="w-full bg-white border py-4 rounded-xl">
+    🌿 ふつう
+  </button>
+
+  <button name="intensity" value="3"
+    class="w-full bg-white border py-4 rounded-xl">
+    🌳 きつめ
+  </button>
+</form>
+
+{% endblock %}

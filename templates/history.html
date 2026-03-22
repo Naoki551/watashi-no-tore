@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="text-xl mb-6">これまでのわたしのトレ。</h2>
+
+{% if logs_by_date %}
+  <div class="space-y-6">
+
+    {% for date, logs in logs_by_date.items() %}
+      <div>
+
+        <!-- 日付 -->
+        <div class="text-sm text-gray-500 mb-2">
+          {{ date }}
+        </div>
+
+        <!-- その日の運動 -->
+        <div class="space-y-3">
+          {% for log in logs %}
+            <div class="bg-white p-4 rounded-xl border">
+
+              <div class="font-medium">
+                {{ log["exercise"] }}
+              </div>
+
+              <div class="text-sm">
+                つよさ：{{ intensity_map[log["intensity"]] }}
+              </div>
+
+              {% if log["reps"] %}
+                <div class="text-sm text-gray-600 mt-1">
+                  {{ log["reps"] }}回 × {{ log["sets"] }}セット
+                  {% if log["weight"] %}
+                    ／ {{ log["weight"] }}kg
+                  {% endif %}
+                </div>
+              {% endif %}
+
+            </div>
+          {% endfor %}
+        </div>
+
+      </div>
+    {% endfor %}
+
+  </div>
+{% else %}
+  <p class="text-gray-600">
+    まだ記録はありません。<br>
+    最初の一歩、応援しています 🌱
+  </p>
+{% endif %}
+
+<a href="/" class="block mt-8 text-center text-gray-500">
+  ホームへ戻る
+</a>
+
+{% endblock %}

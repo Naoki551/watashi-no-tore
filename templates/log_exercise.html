@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="text-xl mb-6">何をしましたか？</h2>
+
+<form method="post" class="space-y-6">
+  <input
+    name="exercise"
+    placeholder="例：スクワット"
+    class="w-full p-4 rounded-xl border focus:outline-none focus:ring"
+  >
+
+  <button
+    type="submit"
+    class="w-full bg-main text-white py-4 rounded-xl text-lg">
+    次へ
+  </button>
+</form>
+
+{% endblock %}
